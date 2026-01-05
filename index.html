@@ -1,0 +1,395 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { 
+  AlertTriangle, 
+  TrendingDown, 
+  Globe, 
+  Trophy, 
+  Target, 
+  Users, 
+  Zap, 
+  Briefcase, 
+  MessageCircle, 
+  BookOpen, 
+  ChevronDown 
+} from 'lucide-react';
+
+// Custom CSS for animations and fonts
+const globalStyles = `
+  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700;900&display=swap');
+  
+  body {
+    font-family: 'Prompt', sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+  }
+  .animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .gradient-text {
+    background: linear-gradient(to right, #fbbf24, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .crisis-bg {
+    background: radial-gradient(circle at center, #450a0a 0%, #0f172a 70%);
+  }
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f172a; 
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #475569; 
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748b; 
+  }
+`;
+
+// Intersection Observer Hook for scroll animations
+const useOnScreen = (options) => {
+    const ref = useRef(null);
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setIsVisible(true);
+                observer.disconnect(); // Only animate once
+            }
+        }, options);
+
+        if (ref.current) {
+            observer.observe(ref.current);
+        }
+
+        return () => {
+            if (ref.current) observer.unobserve(ref.current);
+        };
+    }, [ref, options]);
+
+    return [ref, isVisible];
+};
+
+const FadeInSection = ({ children, delay = 0 }) => {
+    const [ref, isVisible] = useOnScreen({ threshold: 0.1 });
+    return (
+        <div 
+            ref={ref} 
+            className={`animate-on-scroll ${isVisible ? 'is-visible' : ''}`}
+            style={{ transitionDelay: `${delay}ms` }}
+        >
+            {children}
+        </div>
+    );
+};
+
+const Header = () => (
+    <header className="min-h-screen flex flex-col justify-center items-center text-center p-6 relative overflow-hidden">
+        <div className="absolute inset-0 crisis-bg opacity-50 z-0"></div>
+        <div className="z-10 max-w-4xl relative flex flex-col items-center">
+            <img 
+                src="https://i.postimg.cc/q7HCFCsG/logo-AG-ZIENCE2.jpg" 
+                alt="Agrizience Logo" 
+                className="w-32 md:w-40 mb-8 rounded-lg shadow-lg border border-slate-700"
+            />
+            <div className="inline-block px-4 py-1 mb-4 border border-red-500 text-red-400 rounded-full text-sm font-bold tracking-wider animate-pulse">
+                URGENT MEETING SUMMARY
+            </div>
+            <h1 className="text-5xl md:text-7xl font-black mb-2 leading-tight">
+                วิกฤตเศรษฐกิจ <span className="text-red-500">2569</span>
+            </h1>
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-300 mb-8">
+                การอยู่รอด และกลยุทธ์สู่การเป็น <span className="gradient-text">“อันดับหนึ่ง”</span>
+            </h2>
+            
+            <div className="flex flex-col md:flex-row gap-4 justify-center items-center text-gray-400 bg-slate-800/50 p-4 rounded-xl backdrop-blur-sm border border-slate-700">
+                <div className="flex items-center gap-2">
+                    <Briefcase size={20} /> <span>การประชุมพนักงาน</span>
+                </div>
+                <div className="hidden md:block">|</div>
+                <div className="flex items-center gap-2">
+                    <BookOpen size={20} /> <span>5 Jan 2026</span>
+                </div>
+                <div className="hidden md:block">|</div>
+                <div className="flex items-center gap-2">
+                    <Zap size={20} /> <span>14.00 - 14.35 น.</span>
+                </div>
+            </div>
+
+            <p className="mt-12 text-lg text-gray-300 max-w-2xl mx-auto">
+                "นี่ไม่ใช่วิกฤตธรรมดา แต่คือช่วงเวลา <span className="text-red-400 font-bold">เผาจริง</span> ที่รุนแรงกว่าวิกฤตก่อนหน้า และส่งผลถึงทุกคน"
+            </p>
+        </div>
+        <div className="absolute bottom-10 animate-bounce text-gray-500">
+            <ChevronDown size={32} />
+        </div>
+    </header>
+);
+
+const CrisisSection = () => (
+    <section className="py-20 px-6 bg-slate-900">
+        <div className="max-w-6xl mx-auto">
+            <FadeInSection>
+                <h3 className="text-3xl md:text-4xl font-bold mb-12 text-center flex items-center justify-center gap-3">
+                    <Globe className="text-blue-400" />
+                    ภาพรวมสถานการณ์ปัจจุบัน
+                </h3>
+            </FadeInSection>
+
+            <div className="grid md:grid-cols-2 gap-8">
+                <FadeInSection delay={100}>
+                    <div className="bg-slate-800 p-8 rounded-2xl border-l-4 border-red-500 h-full shadow-lg hover:bg-slate-750 transition-colors">
+                        <h4 className="text-2xl font-bold mb-6 flex items-center gap-2 text-red-400">
+                            <span className="text-3xl">🇹🇭</span> เศรษฐกิจไทย
+                        </h4>
+                        <ul className="space-y-4 text-gray-300">
+                            <li className="flex items-start gap-3">
+                                <AlertTriangle className="text-orange-500 shrink-0 mt-1" size={18} />
+                                <span>น้ำท่วม ปัญหาชายแดน ความไม่แน่นอน</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <TrendingDown className="text-red-500 shrink-0 mt-1" size={18} />
+                                <span>ราคาสินค้าเกษตรตกต่ำ โดยเฉพาะ <strong className="text-yellow-400">ทุเรียน</strong></span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <Users className="text-gray-400 shrink-0 mt-1" size={18} />
+                                <span>หนี้ครัวเรือนสูง GDP ต่ำ ความสามารถแข่งขันลดลง</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <Briefcase className="text-blue-400 shrink-0 mt-1" size={18} />
+                                <span>ท่องเที่ยวและการส่งออกชะลอตัว</span>
+                            </li>
+                        </ul>
+                    </div>
+                </FadeInSection>
+
+                <FadeInSection delay={300}>
+                    <div className="bg-slate-800 p-8 rounded-2xl border-l-4 border-blue-500 h-full shadow-lg hover:bg-slate-750 transition-colors">
+                        <h4 className="text-2xl font-bold mb-6 flex items-center gap-2 text-blue-400">
+                            <Globe className="text-3xl" /> เศรษฐกิจโลก
+                        </h4>
+                        <ul className="space-y-4 text-gray-300">
+                            <li className="flex items-start gap-3">
+                                <div className="w-2 h-2 mt-2 rounded-full bg-blue-500 shrink-0"></div>
+                                <span>ความขัดแย้งทางภูมิรัฐศาสตร์หลายจุด</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <div className="w-2 h-2 mt-2 rounded-full bg-blue-500 shrink-0"></div>
+                                <span>วิกฤตหนี้ทั่วโลก</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <div className="w-2 h-2 mt-2 rounded-full bg-blue-500 shrink-0"></div>
+                                <span>ความผันผวนด้านการค้าและภาษี</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <div className="w-2 h-2 mt-2 rounded-full bg-blue-500 shrink-0"></div>
+                                <span>เศรษฐกิจจีนและสหรัฐฯ ซบเซา</span>
+                            </li>
+                        </ul>
+                    </div>
+                </FadeInSection>
+            </div>
+            
+            <FadeInSection delay={500}>
+                <div className="mt-10 bg-red-900/30 border border-red-500/30 p-4 rounded-lg text-center">
+                    <p className="text-red-200 font-bold text-xl">👉 สถานการณ์นี้กระทบทุกองค์กร ไม่มีใคร “อยู่นอกเกม”</p>
+                </div>
+            </FadeInSection>
+        </div>
+    </section>
+);
+
+const StrategyCard = ({ number, title, content, icon: Icon, color }) => (
+    <div className="bg-slate-800 p-6 rounded-xl relative group hover:-translate-y-2 transition-transform duration-300 border-t border-slate-700">
+        <div className={`absolute -top-6 left-6 w-12 h-12 rounded-lg ${color} flex items-center justify-center shadow-lg font-bold text-2xl text-white`}>
+            {number}
+        </div>
+        <div className="mt-8">
+            <h4 className="text-xl font-bold mb-3 flex items-center gap-2">
+                {title}
+            </h4>
+            <div className="text-gray-400 text-sm leading-relaxed space-y-2">
+                {content}
+            </div>
+        </div>
+    </div>
+);
+
+const StrategySection = () => (
+    <section className="py-20 px-6 bg-slate-950">
+        <div className="max-w-6xl mx-auto">
+            <FadeInSection>
+                <h3 className="text-3xl md:text-5xl font-bold mb-4 text-center gradient-text">
+                    4 กลยุทธ์เพื่อการอยู่รอด
+                </h3>
+                <p className="text-center text-gray-400 mb-16">ทำอย่างไรให้เราเป็นผู้ชนะในสงครามเศรษฐกิจครั้งนี้</p>
+            </FadeInSection>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6">
+                <FadeInSection delay={100}>
+                    <StrategyCard 
+                        number="1"
+                        color="bg-emerald-600"
+                        title="เปลี่ยน Mindset"
+                        content={
+                            <>
+                                <p>• อย่าตื่นตระหนก หรือจมอยู่กับปัญหา</p>
+                                <p>• โฟกัสที่ <span className="text-white font-semibold">“เป้าหมาย”</span> และ <span className="text-white font-semibold">“การลงมือทำ”</span></p>
+                                <p>• เลิกข้ออ้างเรื่องเวลา</p>
+                            </>
+                        }
+                    />
+                </FadeInSection>
+                <FadeInSection delay={200}>
+                    <StrategyCard 
+                        number="2"
+                        color="bg-orange-600"
+                        title="ความทุ่มเท"
+                        content={
+                            <>
+                                <p>• ทำงานให้ หนักขึ้น เร็วขึ้น ภายใต้แรงกดดัน</p>
+                                <p>• สำคัญที่สุดคือ <span className="text-orange-300">“เพื่อนร่วมรบ”</span> ที่พร้อมสู้ไปด้วยกัน</p>
+                            </>
+                        }
+                    />
+                </FadeInSection>
+                <FadeInSection delay={300}>
+                    <StrategyCard 
+                        number="3"
+                        color="bg-yellow-600"
+                        title="ต้องเป็น #1"
+                        content={
+                            <>
+                                <p>• เป็นแค่ Top ไม่พอ ทุกทีมต้องคิดแบบที่ 1</p>
+                                <p>• วัดผลที่ <span className="text-yellow-300">กลยุทธ์ + ประสิทธิภาพ</span> ไม่ใช่แค่เงิน</p>
+                            </>
+                        }
+                    />
+                </FadeInSection>
+                <FadeInSection delay={400}>
+                    <StrategyCard 
+                        number="4"
+                        color="bg-purple-600"
+                        title="ตั้งใจ > เก่ง"
+                        content={
+                            <>
+                                <p>• เก่งแต่ไม่ทุ่มเท = ไม่รอด</p>
+                                <p>• ตั้งใจ แม้ไม่เก่ง = พัฒนาได้</p>
+                                <p className="text-purple-300 font-bold border-t border-slate-600 pt-2 mt-2">เก่ง + ตั้งใจ = กำลังหลัก</p>
+                            </>
+                        }
+                    />
+                </FadeInSection>
+            </div>
+        </div>
+    </section>
+);
+
+const TransformationSection = () => (
+    <section className="py-20 px-6 bg-slate-900 relative">
+        <div className="max-w-5xl mx-auto">
+            <FadeInSection>
+                <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-8 md:p-12 border border-slate-700 shadow-2xl">
+                    <h3 className="text-2xl md:text-3xl font-bold mb-8 flex items-center gap-3">
+                        <Target className="text-blue-400" />
+                        การปรับโครงสร้างและแนวทางใหม่
+                    </h3>
+
+                    <div className="grid md:grid-cols-2 gap-10">
+                        <div>
+                            <h4 className="text-lg font-semibold text-blue-300 mb-4 uppercase tracking-wider">HR & People</h4>
+                            <div className="space-y-4">
+                                <div className="bg-slate-700/50 p-4 rounded-lg">
+                                    <p className="font-bold text-white mb-1">ไม่เน้นการเลิกจ้าง</p>
+                                    <p className="text-sm text-gray-400">แต่ปรับบทบาทตามศักยภาพจริง</p>
+                                </div>
+                                <div className="flex flex-col gap-2 pl-4 border-l-2 border-slate-600">
+                                    <div className="text-sm"><strong className="text-emerald-400">🔄 สลับงาน:</strong> หากไม่ถนัดงานเดิม</div>
+                                    <div className="text-sm"><strong className="text-orange-400">➕ เสริมงาน:</strong> งานเดิม + เพิ่มบทบาท</div>
+                                    <div className="text-sm"><strong className="text-purple-400">🚀 พัฒนา:</strong> ทำได้ดี 60–70% ดันให้สุด</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 className="text-lg font-semibold text-blue-300 mb-4 uppercase tracking-wider">Action Plan</h4>
+                            <ul className="space-y-4">
+                                <li className="flex items-start gap-3">
+                                    <MessageCircle className="text-green-400 shrink-0" size={20} />
+                                    <div>
+                                        <strong className="block text-white">สื่อสารเชิงรุก</strong>
+                                        <span className="text-sm text-gray-400">มีไอเดีย มีปัญหา ต้องพูด อย่าเงียบ</span>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-3">
+                                    <Zap className="text-yellow-400 shrink-0" size={20} />
+                                    <div>
+                                        <strong className="block text-white">ใช้ AI (ChatGPT)</strong>
+                                        <span className="text-sm text-gray-400">จัดการความรู้และช่วยงาน</span>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-3">
+                                    <Users className="text-blue-400 shrink-0" size={20} />
+                                    <div>
+                                        <strong className="block text-white">จัดอบรม/สัมมนาเอง</strong>
+                                        <span className="text-sm text-gray-400">ฝึกคิด วางแผน ตัดสินใจ</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </FadeInSection>
+        </div>
+    </section>
+);
+
+const Footer = () => (
+    <footer className="py-24 px-6 text-center bg-black relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 via-yellow-500 to-red-600"></div>
+        
+        <FadeInSection>
+            <div className="max-w-3xl mx-auto">
+                <Trophy size={64} className="text-yellow-500 mx-auto mb-6 animate-pulse" />
+                <h2 className="text-4xl md:text-5xl font-black mb-6 text-white">
+                    ปี 2569 คือบททดสอบจริง
+                </h2>
+                <p className="text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed">
+                    "เราจะรอด ไม่ใช่เพราะโชค <br className="md:hidden" />แต่เพราะ <br/>
+                    <span className="text-yellow-400 font-bold mt-2 inline-block">ความตั้งใจ + ความร่วมมือ + การลงมือทำจริง</span>"
+                </p>
+                <button className="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-10 rounded-full transition-all hover:scale-105 shadow-[0_0_20px_rgba(220,38,38,0.5)]">
+                    สู้ไปด้วยกัน! 🤝💪
+                </button>
+            </div>
+        </FadeInSection>
+        
+        <div className="mt-20 text-gray-500 text-sm font-medium tracking-wide">
+            AGRIZIENCE BIO TECHNOLOGY (THAILAND)
+        </div>
+    </footer>
+);
+
+export default function App() {
+    return (
+        <div className="antialiased min-h-screen bg-slate-900 text-slate-50">
+            <style>{globalStyles}</style>
+            <Header />
+            <CrisisSection />
+            <StrategySection />
+            <TransformationSection />
+            <Footer />
+        </div>
+    );
+}
